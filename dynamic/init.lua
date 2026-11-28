@@ -153,10 +153,10 @@ return {
     ["enableOxTetherDisable"] = patch.enableOxTetherDisable,
     ["bindAI"] = bindings.bindAI,
     ["enableHook"] = function(ptrCurrentAIArray)
-      local hookAddress, reason = core.AOBScanUnique(
+      local ok, hookAddress = pcall(core.AOBScan,
         "83 ec 08 55 8b 6c 24 10 56 57 6a 14 55 b9 ? ? ? ? e8 ? ? ? ? 6a 01 6a 04 33 ff 55 b9 ? ? ? ?")
 
-      assert(hookAddress, "placement decision: " .. tostring(reason))
+      assert(ok, "placement decision: not found")
       game = bindings.bindGame(ptrCurrentAIArray)
       original_func = core.hookCode(function(this, playerID)
           log(VERBOSE, string.format("aiRequiresExtraOxtethers(%s)", playerID))

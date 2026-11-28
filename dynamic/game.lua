@@ -1,14 +1,14 @@
 local function bindAI()
-  local site, reason = core.AOBScanUnique(
+  local ok, site = pcall(core.AOBScan,
     "8D ? ? ? ? ? ? 6A 04 51 B9 ? ? ? ? E8 ? ? ? ? 8B ? ? ? ? ? 6A 00 6A 00")
-  assert(site, "AI type array: " .. tostring(reason))
+  assert(ok, "AI type array: not found")
   return core.readInteger(site + 3)
 end
 
 local function bindGame(ptrCurrentAIArray)
   local function bind(name, pattern)
-    local site, reason = core.AOBScanUnique(pattern)
-    assert(site, name .. ": " .. tostring(reason))
+    local ok, site = pcall(core.AOBScan, pattern)
+    assert(ok, name .. ": not found")
     return site
   end
 
