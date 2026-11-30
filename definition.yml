@@ -1,7 +1,7 @@
 name: ai-ox-tethers
 display-name: "AI: Ox Tethers"
 version: 1.0.4
-author: gynt
+author: gynt & Krarilotus
 type: module
 dependencies:
   framework: ">=3.0.8"
