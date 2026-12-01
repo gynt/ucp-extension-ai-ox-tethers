@@ -1,31 +1,13 @@
 local aiRequiresOxTethers = require("dynamic")
-local getAICValue = require("dynamic.parameters").getAICValue
-
-local AICDefaults = {
-    -- 0 means vanilla (place ox tether every time quarry is built)
-    -- 1 means disable this behavior
-    ["AIOxTethers_DisableInitialOxTether"]    = 0,
-    -- 0 means vanilla
-    -- 1 means dynamic
-    ["AIOxTethers_Logic"]                     = 0,
-    -- total max ox tethers for this player
-    ["AIOxTethers_MaxOxTethers"]              = 100,
-    -- total max ox tethers will be quarryCount * value
-    ["AIOxTethers_DynamicMaxOxTethers"]       = 3,
-    -- min ox tethers per quarry
-    ["AIOxTethers_MinimumOxTethersPerQuarry"] = 1,
-    -- max ox tethers per quarry, value 3 imitates vanilla
-    ["AIOxTethers_MaximumOxTethersPerQuarry"] = 3,
-    -- decision value (threshold) for when a quarry needs an extra ox tether: stoneCount / tetherCount > threshold
-    -- A full pile is 48 stones.
-    -- value 20 imitates vanilla
-    ["AIOxTethers_ThresholdStoneLoad"]        = 20,
-}
+local parameters = require("dynamic.parameters")
+local getAICValue = parameters.getAICValue
 
 local registerAICValues = function(dynamicReady, initialReady)
-    for k, v in pairs(AICDefaults) do
+    for k in pairs(parameters.aicFields) do
         local initialField = k == "AIOxTethers_DisableInitialOxTether"
         if (initialField and initialReady) or (not initialField and dynamicReady) then
+            -- every AI holds the launcher value when this runs; a reset restores it
+            local v = getAICValue(1, k)
             modules.aicloader:setAdditionalAICValue(
                 k,
                 -- set
