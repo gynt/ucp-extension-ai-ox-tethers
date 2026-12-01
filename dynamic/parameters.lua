@@ -87,4 +87,5 @@ return {
   oxTetherParametersPerAI = oxTetherParametersPerAI,
   setOxTetherParameter = setOxTetherParameter,
   getAICValue = getAICValue,
+  aicFields = translations,
 }
