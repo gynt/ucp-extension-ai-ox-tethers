@@ -47,3 +47,10 @@ comes with a new quarry. That changes the branch this module needs to control
 automatic placement per AI. Use `AIOxTethers_DisableInitialOxTether` or the
 module's menu to control that placement, and the dynamic limits to cap requests
 for additional tethers.
+
+## Vanilla and Recommended
+
+The module lives in `module/`. It is off by default, so the module alone plays like the
+original game. Two plugins in this repository form the AI Ox Tethers family in the launcher:
+`ai-ox-tethers-recommended` (offered first) switches it on with the AIC mode and the dynamic
+rules, `ai-ox-tethers-vanilla` keeps it off.
