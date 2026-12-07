@@ -1,0 +1,16 @@
+name: ai-ox-tethers-recommended
+display-name: AI Ox Tethers Recommended
+author: gynt & Krarilotus
+version: 1.0.0
+type: plugin
+game:
+- SHC==1.41
+- SHCE==1.41
+family:
+- name: ai-ox-tethers
+meta:
+  version: 1.0.0
+dependencies:
+  framework: ^3.0.8
+  frontend: '>=1.0.17 <2.0.0'
+  ai-ox-tethers: ^1.0.4

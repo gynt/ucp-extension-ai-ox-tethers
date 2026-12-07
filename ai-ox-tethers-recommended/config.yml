@@ -1,0 +1,23 @@
+meta:
+  version: 1.0.0
+config-sparse:
+  modules:
+    ai-ox-tethers:
+      config:
+        oxtethers:
+          enabled:
+            contents:
+              suggested-value: true
+          mode:
+            contents:
+              suggested-value: use_aic
+          logic:
+            dynamic:
+              contents:
+                suggested-value: true
+          log:
+            contents:
+              suggested-value:
+                enabled: false
+                sliderValue: 2
+  plugins: {}
