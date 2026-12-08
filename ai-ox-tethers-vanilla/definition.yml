@@ -1,7 +1,7 @@
 name: ai-ox-tethers-vanilla
 display-name: AI Ox Tethers Vanilla
 author: gynt & Krarilotus
-version: 1.0.0
+version: 1.0.5
 type: plugin
 game:
 - SHC==1.41
@@ -17,4 +17,4 @@ meta:
 dependencies:
   framework: ^3.0.8
   frontend: '>=1.0.17 <2.0.0'
-  ai-ox-tethers: ^1.0.4
+  ai-ox-tethers: ^1.0.5
